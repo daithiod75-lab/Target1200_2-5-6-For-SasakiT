@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English Vocab Master (193-243)</title>
+    <!-- Tailwind CSS for modern, playful responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Comic Neue for a friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for playful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti for success moments -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        playful: ['Comic Neue', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            300: '#7dd3fc',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        accent: {
+                            pink: '#ec4899',
+                            yellow: '#eab308',
+                            green: '#10b981',
+                            purple: '#8b5cf6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Floating animations for school vibes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .floating-bubble {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50 min-h-screen text-slate-800 font-sans antialiased selection:bg-brand-300">
+
+<header class="bg-white/80 backdrop-blur-md border-b border-sky-100 sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-brand-500 to-accent-purple p-2.5 rounded-2xl shadow-md shadow-brand-500/20 text-white floating-bubble">
+                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-extrabold font-playful tracking-tight bg-gradient-to-r from-brand-600 to-accent-purple bg-clip-text text-transparent">
+                    Vocab Adventure!
+                </h1>
+                <p class="text-xs text-slate-500 font-semibold flex items-center gap-1">
+                    <span>📚 Section 1 熟語① (No. 193 - 243)</span>
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Touch-friendly tab system -->
+        <nav class="flex items-center gap-1 overflow-x-auto pb-1 max-w-full custom-scrollbar">
+            <button onclick="switchTab('dict')" id="tab-dict" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-brand-500 text-white shadow-lg shadow-brand-500/25">
+                <i class="fa-solid fa-book-open"></i> <span>図鑑 <span class="text-[10px] opacity-80">Dict</span></span>
+            </button>
+            <button onclick="switchTab('worksheets')" id="tab-worksheets" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-file-signature"></i> <span>練習 <span class="text-[10px] opacity-80">Worksheet</span></span>
+            </button>
+            <button onclick="switchTab('wordsearch')" id="tab-wordsearch" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-magnifying-glass"></i> <span>パズル <span class="text-[10px] opacity-80">Search</span></span>
+            </button>
+            <button onclick="switchTab('story')" id="tab-story" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-feather-pointed"></i> <span>物語 <span class="text-[10px] opacity-80">Story</span></span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-stopwatch"></i> <span>タイムアタック <span class="text-[10px] opacity-80">Quiz</span></span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 md:py-10">
+
+    <script>
+        const vocabData = [
+            { id: 193, word: "since", meaning: "〜以来、〜したときから", details: "since then で「それ以来」を表します。", sample: "I have lived in this city since then.", trans: "それ以来、私はこの街に住んでいます。" },
+            { id: 194, word: "around", meaning: "〜のあちこちを、〜の周りに", details: "around the world「世界中を[で]」などの表現がよく使われます。", sample: "People from around the world come to this event.", trans: "世界中から人々がこのイベントにやって来る。" },
+            { id: 195, word: "without", meaning: "〜なしに", details: "without saying goodbye で「さよならも言わずに」の意味になります。", sample: "I can't live without a smartphone.", trans: "私はスマホなしでは生きられない。" },
+            { id: 196, word: "through", meaning: "〜の間じゅう、〜を通り抜けて、〜を通じて", details: "all through the night「一晩中」のように、期間を表すこともできます。", sample: "He watched TV dramas all through the night.", trans: "彼は一晩中テレビドラマを見ていた。" },
+            { id: 197, word: "between", meaning: "〜の間に[を]", details: "between A and B で「AとBの間に[を]」という意味になります。", sample: "She eats lunch between one and two o'clock.", trans: "彼女は1時から2時の間に昼食をとる。" },
+            { id: 198, word: "during", meaning: "〜の間に、〜の間じゅう（ずっと）", details: "特定の間を表します。for「どれくらい(時間の長さ)」に対し、duringは「いつのことか」を表します。", sample: "I jogged every day during summer vacation.", trans: "私は夏休みの間毎日ジョギングをした。" },
+            { id: 199, word: "behind", meaning: "〜の後ろに、〜の背後に", details: "leave behind は「〜を(場所)に残す、置いてくる」の意味になります。", sample: "Your seat is behind mine.", trans: "あなたの席は私の後ろですよ。" },
+            { id: 200, word: "along", meaning: "〜に沿って", details: "walk [go] along 〜 で「〜に沿って歩く[進む]」となります。", sample: "They walked along the river.", trans: "彼らはその川に沿って歩いた。" },
+            { id: 201, word: "come from ~", meaning: "〜から来ている、〜に由来する、〜の出身である", details: "「〜の出身である」は be from 〜 でも同じように表すことができます。", sample: "All these Japanese foods came from China.", trans: "これらの日本食はすべて中国から来ている。" },
+            { id: 202, word: "come true", meaning: "実現する", details: "make one's dream come true で「夢を実現させる」という定番フレーズになります。", sample: "I hope your dreams come true.", trans: "あなたの夢が実現するといいですね。" },
+            { id: 203, word: "cut off ~", meaning: "〜を切り取る", details: "cut A off B で「AをBから切り離す」となります。", sample: "She cut off her long hair.", trans: "彼女は長い髪を切り取った。" },
+            { id: 204, word: "do [try] one's best", meaning: "最善[全力]を尽くす", details: "主語に合わせて one's の部分を my, your, his, her 等に変えます。", sample: "I'll do my best to help them.", trans: "全力を尽くして彼らを援助します。" },
+            { id: 205, word: "get off (~)", meaning: "（〜（乗り物など）を）降りる", details: "対義語は get on (〜) (No.206) です。", sample: "Are we getting off at the next bus stop?", trans: "次のバス停で降りるの？" },
+            { id: 206, word: "get on (~)", meaning: "（〜（乗り物など）に）乗る", details: "電車、バス、船などに「乗る」時に使われます。タクシーなどは get in を使います。", sample: "Maybe we got on the wrong train.", trans: "もしかすると私たちは間違った電車に乗ったのかもしれない。" },
+            { id: 207, word: "get to ~", meaning: "〜（場所）に到着する、達する", details: "arrive at [in] 〜 や reach 〜 とほぼ同じ意味です。", sample: "He got to London last night.", trans: "彼は昨晩ロンドンに到着した。" },
+            { id: 208, word: "go through ~", meaning: "〜を経験する、〜を通り抜ける", details: "困難や辛いことを乗り越えたり、経験したりするときによく使われます。", sample: "He has gone through many troubles.", trans: "彼は多くの困難を経験してきた。" },
+            { id: 209, word: "grow up", meaning: "成長する、大人になる", details: "大人へと育つプロセスを表します。", sample: "He wants to be a pilot when he grows up.", trans: "彼は大人になったらパイロットになりたいと思っている。" },
+            { id: 210, word: "hear of ~", meaning: "〜のことを聞き知る、〜のうわさを聞く", details: "hear from 〜 は「〜から連絡がある」という意味になります。", sample: "I've never heard of such a thing.", trans: "そのようなことは聞いたことがない。" },
+            { id: 211, word: "help oneself (to ~)", meaning: "（〜を）自由にとって食べる[飲む]", details: "バイキング形式などで、ホストがゲストによく使うフレーズです。", sample: "Help yourself to coffee and tea if you like.", trans: "よろしければ、コーヒーと紅茶はご自由にとってお飲みください。" },
+            { id: 212, word: "look for ~", meaning: "〜を探す", details: "今手元になく、見つけ出そうとしている動作を表します。", sample: "I'm looking for a present for my father.", trans: "父へのプレゼントを探しています。" },
+            { id: 213, word: "look forward to ~", meaning: "〜を楽しみに待つ", details: "toは前置詞なので、後ろには名詞か動名詞(~ing)がきます。重要文法！", sample: "She is looking forward to seeing you.", trans: "彼女はあなたに会うのを楽しみにしています。" },
+            { id: 214, word: "look like ~", meaning: "（外見が）〜に似ている、〜のように見える[思える]", details: "It looks like rain. 「雨が降りそうだ」という使い方もよくします。", sample: "My sister looks just like me.", trans: "妹は私とよく似ている。" },
+            { id: 215, word: "pick up ~", meaning: "〜を拾い上げる、〜を引き取る、〜（人）を車で迎えに行く", details: "Pick me up at 7. で「7時に迎えに来て」という意味になります。", sample: "We picked up cans and bottles on the street yesterday.", trans: "昨日私たちは通りの缶や瓶を拾った。" },
+            { id: 216, word: "speak to [with] ~", meaning: "〜（人）と話す、〜に話しかける", details: "speak with もほぼ同様に使われます。", sample: "I need to speak to you about the problem.", trans: "その問題について君と話をする必要がある。" },
+            { id: 217, word: "take care of ~", meaning: "〜の世話をする、〜に気をつける", details: "look after 〜 と書き換え可能です。別れ際に Take care of yourself! とも言います。", sample: "I'll take care of your dog while you're away.", trans: "あなたの留守中に私が犬の世話をしましょう。" },
+            { id: 218, word: "take off ~", meaning: "〜（衣類など）を脱ぐ、離陸する", details: "対義語は put on 〜 (〜を身につける) です。飛行機が離陸する意味もあります。", sample: "You don't have to take off your shoes here.", trans: "ここでは靴を脱ぐ必要はありません。" },
+            { id: 219, word: "take part in ~", meaning: "〜に参加する", details: "join 〜 や participate in 〜 と似た表現です。", sample: "She took part in the event as a volunteer.", trans: "彼女はボランティアとしてそのイベントに参加した。" },
+            { id: 220, word: "think of ~", meaning: "〜を思いつく、〜のことを考える", details: "新しいアイデアなどを思い浮かべた時に使われます。", sample: "The chef thought of a new idea for the dinner menu.", trans: "料理長はディナーメニュー用に新しいアイデアを思いついた。" },
+            { id: 221, word: "after school", meaning: "放課後に", details: "学校が終わった後の時間を指す定番ワードです。", sample: "Where are we going after school today?", trans: "今日の放課後はどこに行こうか。" },
+            { id: 222, word: "all over (~)", meaning: "（〜の）至る所に[で]", details: "all over the world「世界中」など、範囲を強調します。", sample: "This video game has been played all over the world.", trans: "このテレビゲームは世界中で行われてきている。" },
+            { id: 223, word: "all the time", meaning: "いつでも、その間ずっと", details: "always と似ていますが、ある特定の期間「ずっと」という意味も含まれます。", sample: "He's late for the lesson all the time.", trans: "彼はいつもレッスンに遅れてくる。" },
+            { id: 224, word: "at first", meaning: "最初は、初めのうちは", details: "「最初は〜だったが、今は違う」という対比を伴うことが多いです。", sample: "At first I didn't like him, but now we're good friends.", trans: "最初は彼のことが好きではなかったが、今では仲良しだ。" },
+            { id: 225, word: "at home", meaning: "在宅して、くつろいで", details: "feel at home で「くつろぐ、我が家のように感じる」となります。", sample: "I'll be at home tomorrow morning.", trans: "明日の午前中は家にいる。" },
+            { id: 226, word: "at last", meaning: "ついに、やっと", details: "ついに何かが完了したり、待ち望んだことが起きた時に使います。", sample: "At last I've finished my report.", trans: "やっとレポートを仕上げた。" },
+            { id: 227, word: "at that time", meaning: "その時に（は）、当時（は）", details: "過去の特定の時点を指します。", sample: "At that time, I lived in Aichi.", trans: "その当時、私は愛知に住んでいた。" },
+            { id: 228, word: "at the same time", meaning: "同時に", details: "複数の事柄が同じ瞬間に起こることを表します。", sample: "We arrived here at the same time.", trans: "私たちは同時にここに到着した。" },
+            { id: 229, word: "for a long time", meaning: "長い間", details: "完了形などと一緒に長期間の継続を表すときによく用いられます。", sample: "She has known him for a long time.", trans: "彼女は彼と長い間知り合いだ。" },
+            { id: 230, word: "for the first time", meaning: "初めて", details: "これまでに経験したことのない新しい挑戦などに使います。", sample: "I tried the fruit for the first time.", trans: "私はその果物を初めて食べてみた。" },
+            { id: 231, word: "in the end", meaning: "結局、最後に", details: "いろいろな紆余曲折の末、最終的な決断や結果に至る様子を表します。", sample: "In the end, they decided to travel to Hawaii.", trans: "結局、彼らはハワイに旅行することにした。" },
+            { id: 232, word: "in the future", meaning: "将来", details: "対義語は in the past (過去に) です。in the near future で「近いうちに」となります。", sample: "What do you want to be in the future?", trans: "将来何になりたいですか。" },
+            { id: 233, word: "in this way", meaning: "このようにして", details: "方法や手段を相手に示す時に使います。", sample: "Cut these vegetables in this way.", trans: "このようにしてこれらの野菜を切ってください。" },
+            { id: 234, word: "more than ~", meaning: "〜より多い、〜以上", details: "厳密には「〜を超える」ですが、大まかに「〜以上」と捉えても大丈夫です。", sample: "There were more than 10,000 visitors on the day.", trans: "その日は1万人以上の来訪者があった。" },
+            { id: 235, word: "of course", meaning: "もちろん", details: "Of course!「もちろんいいよ！」と快諾する際にも大活躍します。", sample: "Of course you can join our futsal club.", trans: "もちろん君も私たちのフットサルクラブに加わっていいよ。" },
+            { id: 236, word: "on one's way (to ~)", meaning: "（〜に行く）途中で", details: "on one's way home で「家に帰る途中で」となります。one'sにはmyやyourなどを入れます。", sample: "I usually listen to music on my way to school.", trans: "私は学校に行く途中たいてい音楽を聞いている。" },
+            { id: 237, word: "over there", meaning: "あそこに[で]", details: "目に見える離れた場所を指し示します。", sample: "Look at that tower over there.", trans: "あそこにあるあの塔を見て。" },
+            { id: 238, word: "these days", meaning: "近ごろ（は）", details: "in those days で「当時は、そのころは」という意味になります。", sample: "He's very busy with his work these days.", trans: "彼は近ごろ仕事でとても忙しい。" },
+            { id: 239, word: "a kind [sort] of ~", meaning: "一種の〜、〜のようなもの", details: "あるカテゴリーに含まれるソフトな分類を伝えます。", sample: "Haiku is a kind of poem.", trans: "俳句は一種の詩のようなものだ。" },
+            { id: 240, word: "a lot of ~ / lots of ~", meaning: "たくさんの〜", details: "数えられる名詞にも数えられない名詞にも両方使えます！", sample: "We had a lot of snow last year.", trans: "昨年はたくさんの雪が降った。" },
+            { id: 241, word: "A such as B", meaning: "BのようなA", details: "such A as B も同じ意味で、具体的な具体例を挙げます。", sample: "She likes ball games such as soccer and rugby.", trans: "彼女はサッカーやラグビーといった球技が好きだ。" },
+            { id: 242, word: "and so on [forth]", meaning: "〜など", details: "書き言葉では etc. をよく使いますが、同じように列挙の最後に添えます。", sample: "We bought cups, dishes, and so on.", trans: "私たちはカップや皿などを買った。" },
+            { id: 243, word: "here is [are] ~", meaning: "これが〜です、〜をどうぞ", details: "相手に何かを渡したり、提示したりする時に使います。", sample: "Here's the book I told you about.", trans: "これがあなたに話した本です。" }
+        ];
+    </script>
+
+    <section id="sect-dict" class="tab-content block">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left dictionary navigation panel -->
+            <div class="lg:col-span-4 bg-white/90 backdrop-blur border border-sky-100 rounded-3xl p-5 shadow-xl flex flex-col h-[650px]">
+                <div class="mb-4">
+                    <h2 class="text-lg font-bold text-indigo-950 font-playful flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand-500"></i>
+                        <span>熟語・単語一覧</span>
+                    </h2>
+                    <p class="text-xs text-slate-500">クリックして詳細カードを表示。スピーカーで発音を確認！</p>
+                </div>
+                <!-- Interactive Search Bar -->
+                <div class="relative mb-3">
+                    <input type="text" id="search-input" onkeyup="filterDictionary()" placeholder="英熟語や日本語で検索..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3 top-3 text-xs"></i>
+                </div>
+                <!-- Word list scroll area -->
+                <div class="overflow-y-auto flex-1 custom-scrollbar pr-1 space-y-2" id="dict-list">
+                    <!-- Javascript will dynamically inject list here -->
+                </div>
+            </div>
+
+            <!-- Right visual flashcard panel -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Main detail view -->
+                <div id="word-detail-container" class="bg-gradient-to-br from-white to-brand-50/30 border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl flex-1 flex flex-col justify-between relative overflow-hidden transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-8 text-brand-100 font-playful font-extrabold text-7xl select-none" id="detail-bg-id">
+                        #195
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-100 text-brand-700 font-bold text-xs rounded-full mb-4">
+                            <i class="fa-solid fa-hashtag"></i> <span id="detail-id">195</span>
+                        </div>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-indigo-950 tracking-tight font-playful mb-2 flex items-center gap-4" id="detail-word">
+                            without
+                        </h3>
+                        <!-- Pronunciation Trigger -->
+                        <button onclick="speakSelectedWord()" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-brand-500 hover:bg-brand-600 px-3 py-1.5 rounded-xl transition shadow-md shadow-brand-500/10 mb-6">
+                            <i class="fa-solid fa-volume-high"></i> <span>リスニング発音</span>
+                        </button>
+
+                        <div class="border-t border-dashed border-slate-200 pt-6 space-y-4">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-indigo-500 tracking-wider uppercase mb-1">意味 / Meaning</h4>
+                                <p class="text-xl md:text-2xl font-bold text-emerald-600" id="detail-meaning">〜なしに</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-extrabold text-indigo-500 tracking-wider uppercase mb-1">プチ解説 / Explanation</h4>
+                                <p class="text-sm md:text-base text-slate-600 leading-relaxed" id="detail-details">without saying goodbye で「さよならも言わずに」の意味になります。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example sentence bubble -->
+                    <div class="mt-8 bg-white border border-slate-100 p-5 rounded-2xl shadow-sm relative">
+                        <div class="absolute -top-3 left-4 px-2 py-0.5 bg-yellow-400 text-yellow-950 font-extrabold text-[10px] rounded-lg shadow-sm">
+                            📖 例文 / Example
+                        </div>
+                        <div class="flex items-start gap-3 mt-1">
+                            <button onclick="speakSelectedSample()" class="mt-1 p-2 bg-slate-50 hover:bg-slate-100 rounded-xl text-brand-600 transition shrink-0" title="例文を聞く">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <div>
+                                <p class="text-lg font-bold text-slate-800 leading-snug" id="detail-sample">I can't live without a smartphone.</p>
+                                <p class="text-sm text-slate-500 mt-1" id="detail-trans">私はスマホなしでは生きられない。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation buttons for details -->
+                <div class="flex justify-between items-center gap-4">
+                    <button onclick="navigateDetail(-1)" class="px-5 py-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-2xl font-bold transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-arrow-left"></i> 前の熟語
+                    </button>
+                    <button onclick="navigateDetail(1)" class="px-5 py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-bold transition flex items-center gap-2 shadow-md shadow-brand-500/25">
+                        次の熟語 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sect-worksheets" class="tab-content hidden">
+        <div class="bg-white/90 backdrop-blur border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="px-3 py-1 bg-accent-pink/10 text-accent-pink font-bold text-xs rounded-full uppercase tracking-wider">Worksheets</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 mt-2 font-playful">フレーズ穴埋めドリル</h2>
+                <p class="text-slate-500 text-sm mt-1">
+                    文脈に最も当てはまる正しい単語や熟語を入力または選択して、10問全問正解を目指そう！
+                </p>
+            </div>
+
+            <!-- Quiz progress track -->
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+                <span>進行状況 / Progress</span>
+                <span id="worksheet-progress-text">Question 1 of 10</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full mb-8 overflow-hidden">
+                <div id="worksheet-progress-bar" class="bg-gradient-to-r from-accent-pink to-accent-purple h-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <!-- Worksheet challenge card -->
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 mb-6">
+                <!-- Bilingual prompt indicator -->
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded font-bold" id="worksheet-q-no">Q1</span>
+                    <button onclick="speakWorksheetSentence()" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-volume-high"></i> 音声を聞く
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- English with placeholder -->
+                    <p class="text-xl font-bold text-slate-800 leading-relaxed text-center" id="worksheet-sentence-en">
+                        I jogged every day <span class="bg-white border-b-2 border-brand-500 px-4 py-1 text-brand-600 inline-block rounded-md shadow-sm">????</span> summer vacation.
+                    </p>
+                    <!-- Japanese meaning hint -->
+                    <div class="bg-white/70 p-3 rounded-xl border border-slate-100 text-center">
+                        <p class="text-sm text-slate-500">和訳ヒント:</p>
+                        <p class="text-base font-bold text-slate-700 mt-0.5" id="worksheet-sentence-ja">
+                            私は夏休みの間毎日ジョギングをした。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-choice options (Interactive buttons) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="worksheet-options-grid">
+                <!-- Javascript will render options here -->
+            </div>
+
+            <!-- Feedback bubble -->
+            <div id="worksheet-feedback" class="hidden mt-6 p-4 rounded-xl text-center font-bold transition-all animate-bounce">
+                <!-- correct/incorrect message -->
+            </div>
+
+            <!-- Navigation logic inside worksheet -->
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-100">
+                <span class="text-sm text-slate-500 font-semibold">現在の正解率: <span id="worksheet-score-ratio" class="text-brand-600">0/0</span></span>
+                <button id="worksheet-next-btn" onclick="nextWorksheetQuestion()" disabled class="px-6 py-3 bg-slate-200 text-slate-400 font-bold rounded-2xl transition flex items-center gap-2 cursor-not-allowed">
+                    <span>次の問題へ</span> <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sect-wordsearch" class="tab-content hidden">
+        <div class="bg-white/90 backdrop-blur border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left instructions / Word list to search -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="px-3 py-1 bg-accent-green/10 text-accent-green font-bold text-xs rounded-full uppercase tracking-wider">Word Puzzle</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 mt-2 font-playful">ワードサーチゲーム</h2>
+                        <p class="text-slate-500 text-sm mt-1">
+                            右側のグリッドから、隠された単語を探し出そう！文字の上をドラッグするか、開始文字と終了文字をタップして選択できます。
+                        </p>
+                    </div>
+
+                    <!-- Target word markers with translation tooltips -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                        <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-3">探す英単語 (全8個)</h3>
+                        <div class="grid grid-cols-2 gap-2" id="search-word-list">
+                            <!-- Javascript generated items -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center gap-4">
+                        <button onclick="resetWordSearch()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> パズルを再生成
+                        </button>
+                        <div class="text-right">
+                            <p class="text-xs text-slate-400 font-bold">発見状況</p>
+                            <p class="text-lg font-black text-emerald-600 font-playful" id="found-count-display">0 / 8 FOUND</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right dynamic board -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="bg-slate-100 p-4 md:p-6 rounded-3xl shadow-inner border border-slate-200/50 max-w-full overflow-auto">
+                        <div id="wordsearch-grid" class="grid grid-cols-10 gap-1 md:gap-2 select-none" style="width: min-content;">
+                            <!-- Wordsearch grid will build dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sect-story" class="tab-content hidden">
+        <div class="bg-white/90 backdrop-blur border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="px-3 py-1 bg-accent-purple/10 text-accent-purple font-bold text-xs rounded-full uppercase tracking-wider">Interactive Story</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 mt-2 font-playful">高校生の放課後ストーリー</h2>
+                <p class="text-slate-500 text-sm mt-1">
+                    ケンとユカの学校生活の物語。12箇所のドロップダウンリストから、文脈に合う正しい英熟語を選んでストーリーを完成させよう！
+                </p>
+            </div>
+
+            <!-- Story Body -->
+            <div class="bg-gradient-to-br from-slate-50 to-indigo-50/20 border border-slate-100 rounded-2xl p-6 md:p-8 space-y-6 text-slate-800 leading-loose" id="story-container">
+                <!-- Story sentences will go here. Each sentence will be in its own container with collapsible translations -->
+            </div>
+
+            <div class="mt-8 p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-wrap gap-4 items-center justify-between">
+                <button onclick="toggleStoryJapanese()" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-language"></i> <span>日本語訳をすべて切り替え</span>
+                </button>
+                <div class="flex items-center gap-4">
+                    <button onclick="checkStoryAnswers()" class="px-6 py-3 bg-accent-purple hover:bg-purple-600 text-white font-bold rounded-xl transition flex items-center gap-2 shadow-lg shadow-accent-purple/20">
+                        <i class="fa-solid fa-circle-check"></i> 答え合わせをする
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score board for Story -->
+            <div id="story-score-panel" class="hidden mt-6 p-6 rounded-2xl border text-center font-bold">
+                <h3 class="text-lg mb-1" id="story-score-title">結果</h3>
+                <p class="text-3xl font-black text-indigo-950" id="story-score-text">0 / 12</p>
+                <p class="text-sm text-slate-500 font-semibold mt-2" id="story-score-feedback"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sect-quiz" class="tab-content hidden">
+        <div class="bg-white/90 backdrop-blur border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto relative overflow-hidden">
+            <!-- Background sparkles -->
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-brand-300 select-none">
+                <i class="fa-solid fa-stopwatch-20"></i>
+            </div>
+
+            <!-- State 1: Start Screen -->
+            <div id="quiz-start-screen" class="text-center py-12 space-y-6">
+                <div class="inline-flex p-4 bg-brand-100 text-brand-600 rounded-full animate-bounce">
+                    <i class="fa-solid fa-stopwatch text-5xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-indigo-950 font-playful">究極 タイムアタッククイズ！</h2>
+                    <p class="text-slate-500 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+                        全20問のサバイバル！1問につき制限時間は<strong>25秒</strong>。早く回答するほど高ポイントを獲得できます！
+                    </p>
+                </div>
+
+                <!-- Points Breakdown table -->
+                <div class="max-w-xs mx-auto bg-slate-50 p-4 rounded-2xl border border-slate-100 text-left space-y-2 text-xs">
+                    <p class="font-extrabold text-center text-slate-600 mb-1">⏱️ スピードボーナス配点表</p>
+                    <div class="flex justify-between border-b pb-1"><span>残り21.0s 〜 25.0s:</span> <span class="font-bold text-emerald-600">5 Points 🔥</span></div>
+                    <div class="flex justify-between border-b pb-1"><span>残り16.0s 〜 20.9s:</span> <span class="font-bold text-teal-600">4 Points ⚡</span></div>
+                    <div class="flex justify-between border-b pb-1"><span>残り11.0s 〜 15.9s:</span> <span class="font-bold text-sky-600">3 Points ✨</span></div>
+                    <div class="flex justify-between border-b pb-1"><span>残り6.0s 〜 10.9s:</span> <span class="font-bold text-amber-600">2 Points 🏃</span></div>
+                    <div class="flex justify-between"><span>残り0.1s 〜 5.9s:</span> <span class="font-bold text-rose-500">1 Point 🐢</span></div>
+                </div>
+
+                <button onclick="startQuizChallenge()" class="px-8 py-4 bg-gradient-to-r from-brand-500 to-accent-purple text-white text-lg font-black rounded-2xl shadow-lg shadow-brand-500/35 hover:scale-105 active:scale-95 transition-all">
+                    挑戦を開始する！ START CHALLENGE
+                </button>
+            </div>
+
+            <!-- State 2: Active Question Game Loop -->
+            <div id="quiz-game-panel" class="hidden space-y-6">
+                <!-- Top HUD -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-3 py-1.5 rounded-full" id="quiz-question-counter">Question 1 of 20</span>
+                        <div class="text-sm font-black text-slate-700">SCORE: <span id="quiz-score-display" class="text-brand-600 font-playful">0</span> pts</div>
+                    </div>
+
+                    <!-- Timer container -->
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-slate-400 animate-spin"></i>
+                        <span class="text-2xl font-black font-playful text-slate-700 tracking-wider" id="quiz-timer-text">25.0s</span>
+                    </div>
+                </div>
+
+                <!-- Timer linear track visualizer -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="quiz-timer-bar" class="bg-gradient-to-r from-emerald-400 via-yellow-400 to-rose-500 h-full transition-all duration-100" style="width: 100%"></div>
+                </div>
+
+                <!-- Question body -->
+                <div class="bg-slate-50 border border-slate-100 p-6 md:p-8 rounded-2xl text-center relative">
+                    <div class="absolute -top-3 left-6 px-3 py-0.5 bg-brand-500 text-white font-extrabold text-[10px] rounded-lg shadow-md uppercase tracking-wider">
+                        Question
+                    </div>
+                    <!-- English context / Sample -->
+                    <p class="text-2xl font-bold text-indigo-950 mb-3" id="quiz-question-sentence-en">
+                        <!-- sentence with blank -->
+                    </p>
+                    <p class="text-slate-500 text-sm mt-1" id="quiz-question-sentence-ja">
+                        <!-- Japanese translation -->
+                    </p>
+                </div>
+
+                <!-- Options -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-options-grid">
+                    <!-- buttons dynamically built -->
+                </div>
+
+                <!-- Live reaction banner -->
+                <div id="quiz-action-feedback" class="hidden p-4 rounded-2xl text-center font-bold text-lg animate-pulse"></div>
+            </div>
+
+            <!-- State 3: End Screen Results / Stats -->
+            <div id="quiz-end-screen" class="hidden text-center py-8 space-y-6">
+                <div class="inline-flex p-4 bg-amber-100 text-amber-500 rounded-full animate-bounce">
+                    <i class="fa-solid fa-trophy text-5xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-indigo-950 font-playful">タイムアタック完了！</h2>
+                    <p class="text-slate-500 text-sm mt-1">あなたの総合スコアとチャレンジ統計はこちらです：</p>
+                </div>
+
+                <div class="max-w-md mx-auto grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                        <p class="text-xs text-slate-400 font-extrabold uppercase">獲得スコア</p>
+                        <p class="text-4xl font-black text-brand-600 font-playful mt-1" id="quiz-final-score">0</p>
+                        <p class="text-[10px] text-slate-500 mt-1">最高 100ポイント</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm text-center">
+                        <p class="text-xs text-slate-400 font-extrabold uppercase">正解数</p>
+                        <p class="text-4xl font-black text-emerald-600 font-playful mt-1" id="quiz-final-accuracy">0/20</p>
+                        <p class="text-[10px] text-slate-500 mt-1" id="quiz-final-time-text">平均回答速度</p>
+                    </div>
+                </div>
+
+                <!-- Student Rank badge -->
+                <div class="max-w-xs mx-auto p-4 rounded-2xl bg-gradient-to-r from-brand-50 to-indigo-50 border border-brand-100/50">
+                    <p class="text-xs text-indigo-500 font-bold uppercase">あなたの高校生ランク / Your Rank</p>
+                    <p class="text-xl font-extrabold text-indigo-950 mt-1 font-playful" id="quiz-rank-badge">英単語ビギナー</p>
+                </div>
+
+                <button onclick="resetQuizChallenge()" class="px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition shadow-md">
+                    もう一度挑戦する Retry Challenge
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-10 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+        <div class="flex items-center gap-3">
+            <div class="bg-slate-800 p-2 rounded-xl text-white">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <p class="font-extrabold text-white font-playful">Vocab Adventure!</p>
+                <p class="text-xs text-slate-500">Section 1 熟語① (193-243) 双方向ラーニング</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-4 text-xs">
+            <span class="hover:text-white transition cursor-help" onclick="alert('ブラウザの音声合成機能(SpeechSynthesis)を使用して読み上げを行います。')">🔊 音声ガイドについて</span>
+            <span class="hover:text-white transition">🎓 高校英語・定期テスト対策</span>
+        </div>
+        <p class="text-xs text-slate-600">&copy; 2026 Interactive Vocab Master. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Global voice cache variable
+    let synth = window.speechSynthesis;
+    let selectedDetailIndex = 0;
+
+    // Load voices and bind list once page mounts
+    window.onload = function() {
+        renderDictionaryList();
+        selectDictionaryWord(0); // select first word by default
+        initWorksheet();
+        resetWordSearch();
+        initStory();
+    };
+
+    // Tab Switching controller
+    function switchTab(tabName) {
+        // Hide all contents
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('block');
+        });
+
+        // Show active content
+        const targetId = 'sect-' + tabName;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+            targetEl.classList.remove('hidden');
+            targetEl.classList.add('block');
+        }
+
+        // Manage active classes in nav buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 hover:bg-slate-100";
+        });
+
+        const activeBtn = document.getElementById('tab-' + tabName);
+        if (activeBtn) {
+            activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-brand-500 text-white shadow-lg shadow-brand-500/25";
+        }
+
+        // Clean speech synth if running
+        if (synth) {
+            synth.cancel();
+        }
+
+        // If tab is quiz, ensure it starts on start screen
+        if (tabName === 'quiz') {
+            resetQuizChallenge();
+        }
+    }
+
+    function speakText(text, isEnglish = true) {
+        if (!synth) return;
+        synth.cancel(); // Stop playing anything else
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = isEnglish ? 'en-US' : 'ja-JP';
+        utterance.rate = 0.9; // clear pacing
+        
+        // Try selecting native English speech voices for quality
+        if (isEnglish) {
+            const voices = synth.getVoices();
+            const engVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) || 
+                             voices.find(v => v.lang.startsWith('en'));
+            if (engVoice) utterance.voice = engVoice;
+        }
+        synth.speak(utterance);
+    }
+
+    // Dynamic rendering of dictionary index
+    function renderDictionaryList() {
+        const listContainer = document.getElementById('dict-list');
+        listContainer.innerHTML = '';
+
+        vocabData.forEach((item, index) => {
+            const card = document.createElement('button');
+            card.className = `w-full text-left p-3.5 rounded-2xl transition border flex items-center justify-between gap-2 shadow-sm ${
+                index === selectedDetailIndex 
+                ? 'bg-brand-500 text-white border-brand-500 font-bold' 
+                : 'bg-white hover:bg-slate-50 border-slate-100 text-slate-700'
+            }`;
+            card.onclick = () => selectDictionaryWord(index);
+            card.id = `dict-item-${index}`;
+
+            const badgeBg = index === selectedDetailIndex ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500';
+
+            card.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span class="text-[10px] font-black px-2 py-1 rounded ${badgeBg}">${item.id}</span>
+                    <div>
+                        <p class="text-sm font-bold truncate max-w-[150px] md:max-w-none">${item.word}</p>
+                        <p class="text-xs opacity-80 truncate max-w-[150px] md:max-w-none">${item.meaning}</p>
+                    </div>
+                </div>
+                <button onclick="event.stopPropagation(); speakText('${item.word.replace(/[~()\[\]]/g, '')}', true);" class="p-2 rounded-xl transition ${
+                    index === selectedDetailIndex ? 'hover:bg-brand-600 text-white' : 'hover:bg-slate-100 text-brand-500'
+                }" title="Listen to word">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+
+    function selectDictionaryWord(index) {
+        selectedDetailIndex = index;
+        const item = vocabData[index];
+
+        // Update active lists highlights
+        document.querySelectorAll('#dict-list > button').forEach((btn, idx) => {
+            if (idx === index) {
+                btn.className = "w-full text-left p-3.5 rounded-2xl transition border flex items-center justify-between gap-2 shadow-sm bg-brand-500 text-white border-brand-500 font-bold";
+            } else {
+                btn.className = "w-full text-left p-3.5 rounded-2xl transition border flex items-center justify-between gap-2 shadow-sm bg-white hover:bg-slate-50 border-slate-100 text-slate-700";
+            }
+        });
+
+        // Render card
+        document.getElementById('detail-id').innerText = item.id;
+        document.getElementById('detail-bg-id').innerText = '#' + item.id;
+        document.getElementById('detail-word').innerText = item.word;
+        document.getElementById('detail-meaning').innerText = item.meaning;
+        document.getElementById('detail-details').innerText = item.details;
+        document.getElementById('detail-sample').innerText = item.sample;
+        document.getElementById('detail-trans').innerText = item.trans;
+
+        // Auto speak the word quietly
+        speakText(item.word.replace(/[~()\[\]]/g, ''), true);
+    }
+
+    function navigateDetail(direction) {
+        let newIndex = selectedDetailIndex + direction;
+        if (newIndex < 0) newIndex = vocabData.length - 1;
+        if (newIndex >= vocabData.length) newIndex = 0;
+        selectDictionaryWord(newIndex);
+        
+        // Auto scroll list area to show item
+        const targetEl = document.getElementById(`dict-item-${newIndex}`);
+        if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function speakSelectedWord() {
+        const item = vocabData[selectedDetailIndex];
+        speakText(item.word.replace(/[~()\[\]]/g, ''), true);
+    }
+
+    function speakSelectedSample() {
+        const item = vocabData[selectedDetailIndex];
+        speakText(item.sample, true);
+    }
+
+    function filterDictionary() {
+        const input = document.getElementById('search-input').value.toLowerCase();
+        const buttons = document.querySelectorAll('#dict-list > button');
+
+        vocabData.forEach((item, index) => {
+            const matches = item.word.toLowerCase().includes(input) || 
+                            item.meaning.toLowerCase().includes(input);
+            if (matches) {
+                buttons[index].classList.remove('hidden');
+            } else {
+                buttons[index].classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+<script>
+    let worksheetIndex = 0;
+    let worksheetCorrectAnswersCount = 0;
+    let worksheetQuestionsCount = 0;
+    let currentWorksheetQuestion = null;
+
+    // Pick 10 random vocabulary elements for worksheet session
+    function initWorksheet() {
+        worksheetIndex = 0;
+        worksheetCorrectAnswersCount = 0;
+        worksheetQuestionsCount = 10;
+        loadWorksheetQuestion();
+    }
+
+    function loadWorksheetQuestion() {
+        // Clear old visual answers state
+        document.getElementById('worksheet-feedback').className = 'hidden mt-6 p-4 rounded-xl text-center font-bold transition-all';
+        document.getElementById('worksheet-next-btn').disabled = true;
+        document.getElementById('worksheet-next-btn').className = "px-6 py-3 bg-slate-200 text-slate-400 font-bold rounded-2xl transition flex items-center gap-2 cursor-not-allowed";
+
+        // Select a pool of random questions
+        const randomItem = vocabData[Math.floor(Math.random() * vocabData.length)];
+        currentWorksheetQuestion = randomItem;
+
+        // Build Progress Info
+        document.getElementById('worksheet-progress-text').innerText = `Question ${worksheetIndex + 1} of ${worksheetQuestionsCount}`;
+        const pct = ((worksheetIndex + 1) / worksheetQuestionsCount) * 100;
+        document.getElementById('worksheet-progress-bar').style.width = pct + '%';
+        document.getElementById('worksheet-q-no').innerText = `Q${worksheetIndex + 1}`;
+
+        // Inject bilingual prompt details
+        // Hide actual word in the English sample
+        const cleanWord = randomItem.word.split('/')[0].split('[')[0].trim();
+        const regex = new RegExp(`\\b${cleanWord.replace(/[~()]/g, '')}\\b|${cleanWord.replace(/[~()]/g, '')}`, 'gi');
+        let displayedEn = randomItem.sample.replace(regex, "________");
+        
+        // Safeguard if word replacement didn't show anything blanked (like variations)
+        if (displayedEn === randomItem.sample) {
+            // Find secondary components
+            const parts = cleanWord.split(' ');
+            if (parts.length > 1) {
+                const head = parts[0];
+                const fallbackRegex = new RegExp(`\\b${head}\\b`, 'gi');
+                displayedEn = randomItem.sample.replace(fallbackRegex, "________");
+            } else {
+                displayedEn = randomItem.sample.replace(cleanWord, "________");
+            }
+        }
+
+        document.getElementById('worksheet-sentence-en').innerHTML = displayedEn;
+        document.getElementById('worksheet-sentence-ja').innerText = randomItem.trans;
+
+        // Generate multiple choice options (1 correct + 3 incorrect)
+        let choices = [randomItem.word];
+        while (choices.length < 4) {
+            const distractor = vocabData[Math.floor(Math.random() * vocabData.length)].word;
+            if (!choices.includes(distractor)) {
+                choices.push(distractor);
+            }
+        }
+        // Shuffle choices array
+        choices.sort(() => Math.random() - 0.5);
+
+        // Render option buttons
+        const grid = document.getElementById('worksheet-options-grid');
+        grid.innerHTML = '';
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = "p-4 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-500 rounded-2xl text-left font-bold text-slate-700 transition flex items-center justify-between group shadow-sm active:scale-[0.98]";
+            btn.onclick = () => submitWorksheetAnswer(choice, btn);
+            btn.innerHTML = `
+                <span>${choice}</span>
+                <span class="w-6 h-6 rounded-full border border-slate-200 group-hover:border-brand-300 flex items-center justify-center text-xs text-white bg-slate-100 group-hover:bg-brand-50 font-bold transition">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+            `;
+            grid.appendChild(btn);
+        });
+
+        document.getElementById('worksheet-score-ratio').innerText = `${worksheetCorrectAnswersCount} / ${worksheetIndex}`;
+    }
+
+    function submitWorksheetAnswer(selectedOption, buttonEl) {
+        // Disable all other buttons on selection
+        const optionButtons = document.querySelectorAll('#worksheet-options-grid > button');
+        optionButtons.forEach(btn => btn.disabled = true);
+
+        const isCorrect = selectedOption === currentWorksheetQuestion.word;
+        const feedbackDiv = document.getElementById('worksheet-feedback');
+        feedbackDiv.classList.remove('hidden');
+
+        if (isCorrect) {
+            worksheetCorrectAnswersCount++;
+            feedbackDiv.className = 'mt-6 p-4 rounded-xl text-center font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 animate-bounce block';
+            feedbackDiv.innerHTML = `<i class="fa-solid fa-circle-check"></i> 正解！ Brilliant! Correct answer.`;
+            buttonEl.className = "p-4 bg-emerald-500 border border-emerald-500 text-white rounded-2xl text-left font-bold transition flex items-center justify-between shadow-lg shadow-emerald-500/20";
+            buttonEl.querySelector('span:last-child').className = "w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center text-xs font-bold shadow-sm";
+            confetti({ particleCount: 60, spread: 40, origin: { y: 0.8 } });
+        } else {
+            feedbackDiv.className = 'mt-6 p-4 rounded-xl text-center font-bold text-rose-800 bg-rose-50 border border-rose-200 block';
+            feedbackDiv.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 違います！ 正解は: <span class="underline">${currentWorksheetQuestion.word}</span>`;
+            buttonEl.className = "p-4 bg-rose-500 border border-rose-500 text-white rounded-2xl text-left font-bold transition flex items-center justify-between shadow-lg shadow-rose-500/20";
+            buttonEl.querySelector('span:last-child').className = "w-6 h-6 rounded-full bg-white text-rose-600 flex items-center justify-center text-xs font-bold shadow-sm";
+            
+            // Highlight the correct one
+            optionButtons.forEach(btn => {
+                if (btn.innerText.trim() === currentWorksheetQuestion.word) {
+                    btn.className = "p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-2xl text-left font-bold transition flex items-center justify-between";
+                }
+            });
+        }
+
+        // Enable next navigation
+        const nextBtn = document.getElementById('worksheet-next-btn');
+        nextBtn.disabled = false;
+        nextBtn.className = "px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl transition flex items-center gap-2 shadow-lg shadow-brand-500/25";
+        
+        // Auto read the sentence to promote audio immersion
+        speakText(currentWorksheetQuestion.sample, true);
+    }
+
+    function nextWorksheetQuestion() {
+        worksheetIndex++;
+        if (worksheetIndex < worksheetQuestionsCount) {
+            loadWorksheetQuestion();
+        } else {
+            // End of quiz round summary popup
+            const ratio = (worksheetCorrectAnswersCount / worksheetQuestionsCount) * 100;
+            let message = "";
+            if (ratio === 100) message = "パーフェクト！英語マスターですね！🏆";
+            else if (ratio >= 80) message = "素晴らしい成績！その調子です！✨";
+            else if (ratio >= 50) message = "いい挑戦でした！もう一度復習してみよう。🎒";
+            else message = "単語図鑑でもう一度語句を確認してみましょう！📚";
+
+            alert(`ワークシート完了！\nあなたのスコア: ${worksheetCorrectAnswersCount} / ${worksheetQuestionsCount} (${ratio}%)\n\n${message}`);
+            initWorksheet();
+        }
+    }
+
+    function speakWorksheetSentence() {
+        if (currentWorksheetQuestion) {
+            speakText(currentWorksheetQuestion.sample, true);
+        }
+    }
+</script>
+
+<script>
+    const puzzleWords = ["WITHOUT", "THROUGH", "BETWEEN", "DURING", "BEHIND", "ALONG", "OVER", "OFCOURSE"];
+    const puzzleSize = 10;
+    let wordsearchGridData = [];
+    let foundWords = [];
+    let isSelecting = false;
+    let selectionPath = []; // store objects of {r, c, letter}
+
+    function resetWordSearch() {
+        foundWords = [];
+        wordsearchGridData = Array(puzzleSize).fill(null).map(() => Array(puzzleSize).fill(''));
+        selectionPath = [];
+        isSelecting = false;
+
+        // Display labels
+        document.getElementById('found-count-display').innerText = `0 / ${puzzleWords.length} FOUND`;
+
+        // 1. Place our words horizontally, vertically or diagonally
+        puzzleWords.forEach(word => {
+            let placed = false;
+            let attempts = 0;
+            while (!placed && attempts < 100) {
+                const direction = Math.floor(Math.random() * 3); // 0: horizontal, 1: vertical, 2: diagonal
+                const row = Math.floor(Math.random() * puzzleSize);
+                const col = Math.floor(Math.random() * puzzleSize);
+
+                if (canPlaceWord(word, row, col, direction)) {
+                    placeWordInGrid(word, row, col, direction);
+                    placed = true;
+                }
+                attempts++;
+            }
+        });
+
+        // 2. Fill the remaining empty cells with random capitals
+        for (let r = 0; r < puzzleSize; r++) {
+            for (let c = 0; c < puzzleSize; c++) {
+                if (wordsearchGridData[r][c] === '') {
+                    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                    wordsearchGridData[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
+                }
+            }
+        }
+
+        renderWordSearchGrid();
+        renderSearchList();
+    }
+
+    function canPlaceWord(word, row, col, direction) {
+        const len = word.length;
+        if (direction === 0) { // Horizontal
+            if (col + len > puzzleSize) return false;
+            for (let i = 0; i < len; i++) {
+                const cell = wordsearchGridData[row][col + i];
+                if (cell !== '' && cell !== word[i]) return false;
+            }
+        } else if (direction === 1) { // Vertical
+            if (row + len > puzzleSize) return false;
+            for (let i = 0; i < len; i++) {
+                const cell = wordsearchGridData[row + i][col];
+                if (cell !== '' && cell !== word[i]) return false;
+            }
+        } else if (direction === 2) { // Diagonal
+            if (row + len > puzzleSize || col + len > puzzleSize) return false;
+            for (let i = 0; i < len; i++) {
+                const cell = wordsearchGridData[row + i][col + i];
+                if (cell !== '' && cell !== word[i]) return false;
+            }
+        }
+        return true;
+    }
+
+    function placeWordInGrid(word, row, col, direction) {
+        const len = word.length;
+        for (let i = 0; i < len; i++) {
+            if (direction === 0) {
+                wordsearchGridData[row][col + i] = word[i];
+            } else if (direction === 1) {
+                wordsearchGridData[row + i][col] = word[i];
+            } else if (direction === 2) {
+                wordsearchGridData[row + i][col + i] = word[i];
+            }
+        }
+    }
+
+    function renderWordSearchGrid() {
+        const gridContainer = document.getElementById('wordsearch-grid');
+        gridContainer.innerHTML = '';
+
+        for (let r = 0; r < puzzleSize; r++) {
+            for (let c = 0; c < puzzleSize; c++) {
+                const cellBtn = document.createElement('button');
+                cellBtn.className = "w-8 h-8 md:w-11 md:h-11 flex items-center justify-center font-extrabold text-sm md:text-base bg-white border border-slate-200 rounded-xl transition-all shadow-sm focus:outline-none hover:bg-slate-50";
+                cellBtn.innerText = wordsearchGridData[r][c];
+                cellBtn.dataset.row = r;
+                cellBtn.dataset.col = c;
+
+                // Mouse Drag & Tap selections
+                cellBtn.onmousedown = (e) => startCellSelect(r, c, cellBtn);
+                cellBtn.onmouseenter = (e) => hoverCellSelect(r, c, cellBtn);
+                cellBtn.onmouseup = () => endCellSelect();
+
+                // Touch support
+                cellBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    startCellSelect(r, c, cellBtn);
+                }, { passive: false });
+
+                cellBtn.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+                    if (target && target.dataset && target.dataset.row !== undefined) {
+                        const tr = parseInt(target.dataset.row);
+                        const tc = parseInt(target.dataset.col);
+                        hoverCellSelect(tr, tc, target);
+                    }
+                }, { passive: false });
+
+                cellBtn.addEventListener('touchend', (e) => {
+                    e.preventDefault();
+                    endCellSelect();
+                }, { passive: false });
+
+                gridContainer.appendChild(cellBtn);
+            }
+        }
+
+        // Global mouseup event safeguard
+        document.body.onmouseup = () => {
+            if (isSelecting) endCellSelect();
+        };
+    }
+
+    function renderSearchList() {
+        const container = document.getElementById('search-word-list');
+        container.innerHTML = '';
+
+        puzzleWords.forEach(word => {
+            // Find japanese translation from database for additional support
+            const dictMatch = vocabData.find(item => item.word.toUpperCase().replace(/[^A-Z]/g, '') === word);
+            const translation = dictMatch ? dictMatch.meaning : "熟語";
+
+            const item = document.createElement('div');
+            const isFound = foundWords.includes(word);
+            item.className = `p-2 rounded-xl flex items-center justify-between text-xs font-bold transition border ${
+                isFound 
+                ? 'bg-emerald-50 border-emerald-100 text-emerald-800 line-through' 
+                : 'bg-white border-slate-100 text-slate-700'
+            }`;
+            item.innerHTML = `
+                <span class="font-playful">${word}</span>
+                <span class="text-[10px] text-slate-400 font-normal truncate max-w-[100px]" title="${translation}">${translation}</span>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function startCellSelect(r, c, element) {
+        isSelecting = true;
+        selectionPath = [{ r, c, letter: wordsearchGridData[r][c], el: element }];
+        element.classList.add('bg-brand-100', 'border-brand-400', 'text-brand-700');
+    }
+
+    function hoverCellSelect(r, c, element) {
+        if (!isSelecting) return;
+        // Avoid duplicate cell hover inside path
+        if (selectionPath.some(item => item.r === r && item.c === c)) return;
+
+        // Path validation: Must be linear (same row, same col, or uniform diagonal)
+        const first = selectionPath[0];
+        const last = selectionPath[selectionPath.length - 1];
+        
+        // Let's check if the movement is contiguous and continues the vector direction
+        const deltaR = r - last.r;
+        const deltaC = c - last.c;
+        if (Math.abs(deltaR) <= 1 && Math.abs(deltaC) <= 1) {
+            selectionPath.push({ r, c, letter: wordsearchGridData[r][c], el: element });
+            element.classList.add('bg-brand-100', 'border-brand-400', 'text-brand-700');
+        }
+    }
+
+    function endCellSelect() {
+        if (!isSelecting) return;
+        isSelecting = false;
+
+        // Build completed word string
+        const wordText = selectionPath.map(item => item.letter).join('');
+        const reversedWordText = wordText.split('').reverse().join('');
+
+        let matchWord = "";
+        if (puzzleWords.includes(wordText) && !foundWords.includes(wordText)) {
+            matchWord = wordText;
+        } else if (puzzleWords.includes(reversedWordText) && !foundWords.includes(reversedWordText)) {
+            matchWord = reversedWordText;
+        }
+
+        if (matchWord !== "") {
+            // Found word! Lock highlight style
+            foundWords.push(matchWord);
+            selectionPath.forEach(item => {
+                item.el.classList.remove('bg-brand-100', 'border-brand-400', 'text-brand-700');
+                item.el.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500', 'font-black');
+            });
+            confetti({ particleCount: 40, spread: 30, origin: { y: 0.7 } });
+            
+            // Speak the vocabulary found
+            const matchingData = vocabData.find(item => item.word.toUpperCase().replace(/[^A-Z]/g, '') === matchWord);
+            if (matchingData) speakText(matchingData.word, true);
+
+            renderSearchList();
+            document.getElementById('found-count-display').innerText = `${foundWords.length} / ${puzzleWords.length} FOUND`;
+
+            if (foundWords.length === puzzleWords.length) {
+                setTimeout(() => {
+                    alert("素晴らしい！すべての隠された単語を見つけました！🎉 Excellent visual skills!");
+                    confetti({ particleCount: 150, spread: 80 });
+                }, 400);
+            }
+        } else {
+            // Failed selection. Revert cells look
+            selectionPath.forEach(item => {
+                // If it is already a locked found cell, keep it emerald. Otherwise clear.
+                const wasAlreadyFound = item.el.classList.contains('bg-emerald-500');
+                if (!wasAlreadyFound) {
+                    item.el.className = "w-8 h-8 md:w-11 md:h-11 flex items-center justify-center font-extrabold text-sm md:text-base bg-white border border-slate-200 rounded-xl transition-all shadow-sm focus:outline-none hover:bg-slate-50";
+                }
+            });
+        }
+        selectionPath = [];
+    }
+</script>
+
+<script>
+    // Story configuration
+    const storyParagraphs = [
+        {
+            text: "Ken and Yuka decided to meet {select-0} to plan their graduation party.",
+            trans: "ケンとユカは卒業パーティーの計画を立てるため、放課後に会うことにした。",
+            correct: "after school",
+            options: ["after school", "these days", "over there", "at first"]
+        },
+        {
+            text: "\"I want to make a list of popular foods {select-1} pizza and sushi,\" Ken said.",
+            trans: "「ピザや寿司のような人気のある食べ物のリストを作りたいな」とケンは言った。",
+            correct: "such as",
+            options: ["such as", "a kind of", "more than", "and so on"]
+        },
+        {
+            text: "Yuka replied, \"That's {select-2} party where everyone can feel happy!\"",
+            trans: "ユカは「それはみんながハッピーになれるようなパーティーの一種だね！」と返した。",
+            correct: "a kind [sort] of",
+            options: ["a kind [sort] of", "all the time", "here is [are]", "since"]
+        },
+        {
+            text: "\"By the way, have you {select-3} the new bakery near the station?\" she asked.",
+            trans: "「ところで、駅の近くにできた新しいパン屋さんのこと、聞いたことある？」と彼女は尋ねた。",
+            correct: "hear of",
+            options: ["hear of", "think of", "look for", "grow up"]
+        },
+        {
+            text: "\"Yes, I usually walk {select-4} that street on my way home,\" Ken smiled.",
+            trans: "「うん、家に帰る途中にいつもその通りに沿って歩いているよ」とケンは微笑んだ。",
+            correct: "along",
+            options: ["along", "through", "between", "behind"]
+        },
+        {
+            text: "\"Let's {select-5} some cream puffs there on Friday,\" suggested Yuka.",
+            trans: "「金曜日にそこでシュークリームをいくつか買っていこうよ」とユカは提案した。",
+            correct: "pick up",
+            options: ["pick up", "take off", "cut off", "get off"]
+        },
+        {
+            text: "Just then, they saw their classmate Leo walking with a heavy bag {select-6}.",
+            trans: "ちょうどその時、彼らは同級生のレオが向こうで重いバッグを持って歩いているのを見つけた。",
+            correct: "over there",
+            options: ["over there", "at home", "all over", "at last"]
+        },
+        {
+            text: "He looked very tired because he has been busy with homework {select-7}.",
+            trans: "彼は最近宿題でとても忙しそうだったので、とても疲れているように見えた。",
+            correct: "these days",
+            options: ["these days", "for a long time", "all the time", "at that time"]
+        },
+        {
+            text: "Ken ran to him and said, \"Leo, we can {select-8} your bags!\"",
+            trans: "ケンは彼のもとに走り寄り、「レオ、バッグは僕たちが預かるよ（世話するよ）！」と言った。",
+            correct: "take care of",
+            options: ["take care of", "take part in", "help oneself", "do [try] one's best"]
+        },
+        {
+            text: "Leo thanked them, saying \"I couldn't walk another mile {select-9} your kind help.\"",
+            trans: "レオは彼らに感謝し、「みんなの親切な助けなしには、もう1マイルも歩けなかったよ」と言った。",
+            correct: "without",
+            options: ["without", "during", "around", "at the same time"]
+        },
+        {
+            text: "\"I will {select-10} to help you guys with the party preparation next week,\" Leo added.",
+            trans: "「来週のパーティーの準備は、全力を尽くして手伝うよ」とレオは付け加えた。",
+            correct: "do [try] one's best",
+            options: ["do [try] one's best", "come true", "go through", "get to"]
+        },
+        {
+            text: "Hearing that, Yuka and Ken knew their party would definitely {select-11} perfectly.",
+            trans: "それを聞いて、ユカとケンは自分たちのパーティーが絶対に完璧に実現すると確信した。",
+            correct: "come true",
+            options: ["come true", "take off", "grow up", "come from"]
+        }
+    ];
+
+    function initStory() {
+        const container = document.getElementById('story-container');
+        container.innerHTML = '';
+
+        storyParagraphs.forEach((sentence, idx) => {
+            const block = document.createElement('div');
+            block.className = "p-4 bg-white/70 hover:bg-white rounded-2xl border border-slate-100 transition shadow-sm space-y-2";
+
+            // Prepare drop down html
+            let selectHtml = `
+                <select id="story-select-${idx}" class="mx-1 px-3 py-1 bg-white border-2 border-brand-200 focus:border-brand-500 rounded-xl text-brand-700 font-bold text-sm focus:outline-none transition">
+                    <option value="">-- 選択 --</option>
+            `;
+            // Shuffle/Unique select choices
+            sentence.options.forEach(opt => {
+                selectHtml += `<option value="${opt}">${opt}</option>`;
+            });
+            selectHtml += `</select>`;
+
+            // Replace placeholder with selector
+            const sentenceWithSelect = sentence.text.replace(`{select-${idx}}`, selectHtml);
+
+            block.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 text-xs font-bold flex items-center justify-center shrink-0 mt-1">${idx + 1}</span>
+                    <div class="flex-1">
+                        <p class="text-base md:text-lg font-semibold text-slate-800 leading-relaxed">
+                            ${sentenceWithSelect}
+                        </p>
+                        <p class="story-ja text-xs text-slate-500 font-semibold mt-1 hidden">
+                            📖 ${sentence.trans}
+                        </p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(block);
+        });
+    }
+
+    let isStoryJapaneseVisible = false;
+    function toggleStoryJapanese() {
+        isStoryJapaneseVisible = !isStoryJapaneseVisible;
+        document.querySelectorAll('.story-ja').forEach(el => {
+            if (isStoryJapaneseVisible) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        });
+    }
+
+    function checkStoryAnswers() {
+        let correctCount = 0;
+
+        storyParagraphs.forEach((sentence, idx) => {
+            const selectEl = document.getElementById(`story-select-${idx}`);
+            if (!selectEl) return;
+
+            const val = selectEl.value;
+            const parentBlock = selectEl.closest('div').parentElement.parentElement;
+
+            if (val === sentence.correct) {
+                correctCount++;
+                selectEl.className = "mx-1 px-3 py-1 bg-emerald-50 border-2 border-emerald-500 text-emerald-700 font-bold text-sm rounded-xl focus:outline-none transition";
+            } else {
+                selectEl.className = "mx-1 px-3 py-1 bg-rose-50 border-2 border-rose-500 text-rose-700 font-bold text-sm rounded-xl focus:outline-none transition animate-shake";
+            }
+        });
+
+        // Show Score panel
+        const panel = document.getElementById('story-score-panel');
+        panel.classList.remove('hidden');
+        document.getElementById('story-score-text').innerText = `${correctCount} / 12`;
+
+        const feedbackText = document.getElementById('story-score-feedback');
+        
+        if (correctCount === 12) {
+            panel.className = "mt-6 p-6 rounded-2xl border bg-emerald-50 border-emerald-200 text-center font-bold text-emerald-800 block";
+            document.getElementById('story-score-title').innerText = "🏆 パーフェクトストーリー達成！";
+            feedbackText.innerText = "放課後の会話が綺麗に繋がりました！文脈把握は完璧です！";
+            confetti({ particleCount: 100, spread: 60 });
+        } else {
+            panel.className = "mt-6 p-6 rounded-2xl border bg-slate-50 border-slate-200 text-center font-bold text-slate-800 block";
+            document.getElementById('story-score-title').innerText = "💪 あと少しで完成！";
+            feedbackText.innerText = "赤色の枠でマークされたドロップダウンを再点検してみましょう！";
+        }
+    }
+</script>
+
+<script>
+    let quizActive = false;
+    let quizQuestions = [];
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizCorrectCount = 0;
+    let quizTimerId = null;
+    let quizTimeRemaining = 25.0; // Seconds count
+    let quizTotalResponseTime = 0;
+
+    function startQuizChallenge() {
+        document.getElementById('quiz-start-screen').classList.add('hidden');
+        document.getElementById('quiz-game-panel').classList.remove('hidden');
+        document.getElementById('quiz-end-screen').classList.add('hidden');
+
+        quizActive = true;
+        quizScore = 0;
+        quizCorrectCount = 0;
+        quizCurrentIdx = 0;
+        quizTotalResponseTime = 0;
+        document.getElementById('quiz-score-display').innerText = "0";
+
+        // Generate 20 unique random questions from the 193-243 vocabulary dataset
+        quizQuestions = [...vocabData];
+        quizQuestions.sort(() => Math.random() - 0.5);
+        quizQuestions = quizQuestions.slice(0, 20); // Pick exactly 20 items
+
+        loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+        if (quizTimerId) clearInterval(quizTimerId);
+        document.getElementById('quiz-action-feedback').className = "hidden p-4 rounded-2xl text-center font-bold text-lg animate-pulse";
+
+        if (quizCurrentIdx >= 20) {
+            endQuizChallenge();
+            return;
+        }
+
+        // Setup question counters
+        document.getElementById('quiz-question-counter').innerText = `Question ${quizCurrentIdx + 1} of 20`;
+        const item = quizQuestions[quizCurrentIdx];
+
+        // Format sample sentence hiding phrase
+        const cleanWord = item.word.split('/')[0].split('[')[0].trim();
+        const regex = new RegExp(`\\b${cleanWord.replace(/[~()]/g, '')}\\b|${cleanWord.replace(/[~()]/g, '')}`, 'gi');
+        let displayedEn = item.sample.replace(regex, "________");
+        
+        // Safeguard if simple regex didn't replace
+        if (displayedEn === item.sample) {
+            displayedEn = item.sample.replace(cleanWord, "________");
+        }
+
+        document.getElementById('quiz-question-sentence-en').innerText = displayedEn;
+        document.getElementById('quiz-question-sentence-ja').innerText = `和訳: ${item.trans}`;
+
+        // Create options (1 correct + 3 random distractors)
+        let choices = [item.word];
+        while (choices.length < 4) {
+            const dist = vocabData[Math.floor(Math.random() * vocabData.length)].word;
+            if (!choices.includes(dist)) choices.push(dist);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        // Build HTML Buttons
+        const grid = document.getElementById('quiz-options-grid');
+        grid.innerHTML = '';
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = "p-4 bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-brand-500 rounded-2xl font-bold text-slate-700 transition active:scale-98 shadow-sm flex justify-between items-center";
+            btn.onclick = () => submitQuizAnswer(choice, btn);
+            btn.innerHTML = `
+                <span>${choice}</span>
+                <i class="fa-solid fa-circle-notch text-slate-200 text-xs"></i>
+            `;
+            grid.appendChild(btn);
+        });
+
+        // Start Countdown Timer
+        quizTimeRemaining = 25.0;
+        updateTimerDisplay();
+
+        quizTimerId = setInterval(() => {
+            quizTimeRemaining -= 0.1;
+            if (quizTimeRemaining <= 0) {
+                quizTimeRemaining = 0;
+                clearInterval(quizTimerId);
+                handleQuizTimeout();
+            }
+            updateTimerDisplay();
+        }, 100);
+    }
+
+    function updateTimerDisplay() {
+        const text = document.getElementById('quiz-timer-text');
+        text.innerText = quizTimeRemaining.toFixed(1) + 's';
+
+        const pct = (quizTimeRemaining / 25.0) * 100;
+        const bar = document.getElementById('quiz-timer-bar');
+        bar.style.width = pct + '%';
+
+        // Apply visual danger coloring to bar
+        if (quizTimeRemaining > 15) {
+            bar.className = "bg-gradient-to-r from-emerald-400 to-emerald-500 h-full transition-all duration-100";
+        } else if (quizTimeRemaining > 7) {
+            bar.className = "bg-gradient-to-r from-yellow-400 to-amber-500 h-full transition-all duration-100";
+        } else {
+            bar.className = "bg-gradient-to-r from-rose-500 to-red-600 h-full transition-all duration-100";
+        }
+    }
+
+    function submitQuizAnswer(choice, btnEl) {
+        clearInterval(quizTimerId);
+        
+        // Disable choices
+        const btns = document.querySelectorAll('#quiz-options-grid > button');
+        btns.forEach(btn => btn.disabled = true);
+
+        const currentWord = quizQuestions[quizCurrentIdx].word;
+        const isCorrect = choice === currentWord;
+
+        const feedback = document.getElementById('quiz-action-feedback');
+        feedback.classList.remove('hidden');
+
+        // Capture elapsed response time
+        const duration = 25.0 - quizTimeRemaining;
+        quizTotalResponseTime += duration;
+
+        if (isCorrect) {
+            quizCorrectCount++;
+            
+            // Speed based points calculation
+            // 21.0 - 25.0s -> 5 pts
+            // 16.0 - 20.9s -> 4 pts
+            // 11.0 - 15.9s -> 3 pts
+            //  6.0 - 10.9s -> 2 pts
+            //  0.1 - 5.9s  -> 1 pt
+            let ptGained = 1;
+            if (quizTimeRemaining >= 21.0) ptGained = 5;
+            else if (quizTimeRemaining >= 16.0) ptGained = 4;
+            else if (quizTimeRemaining >= 11.0) ptGained = 3;
+            else if (quizTimeRemaining >= 6.0) ptGained = 2;
+
+            quizScore += ptGained;
+            document.getElementById('quiz-score-display').innerText = quizScore;
+
+            // Visual celebration in button and feedback
+            btnEl.className = "p-4 bg-emerald-500 border border-emerald-500 text-white rounded-2xl font-bold transition flex justify-between items-center shadow-lg shadow-emerald-500/20";
+            btnEl.querySelector('i').className = "fa-solid fa-circle-check text-white";
+
+            feedback.className = "mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center font-bold text-emerald-800 text-lg block";
+            feedback.innerHTML = `🌟 正解！ +${ptGained}ポイントゲット！ (時間: ${duration.toFixed(1)}s)`;
+            
+            confetti({ particleCount: 30, spread: 20, origin: { y: 0.8 } });
+        } else {
+            // Wrong
+            btnEl.className = "p-4 bg-rose-500 border border-rose-500 text-white rounded-2xl font-bold transition flex justify-between items-center shadow-lg shadow-rose-500/20";
+            btnEl.querySelector('i').className = "fa-solid fa-circle-xmark text-white";
+
+            feedback.className = "mt-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-center font-bold text-rose-800 text-lg block";
+            feedback.innerHTML = `⚠️ 不正解！ 正解は: <span class="underline">${currentWord}</span>`;
+
+            // highlight correct one
+            btns.forEach(btn => {
+                if (btn.innerText.trim() === currentWord) {
+                    btn.className = "p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-2xl font-bold transition flex justify-between items-center";
+                    btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                }
+            });
+        }
+
+        // Wait a brief moment before next slide
+        setTimeout(() => {
+            quizCurrentIdx++;
+            loadQuizQuestion();
+        }, 1500);
+    }
+
+    function handleQuizTimeout() {
+        // Disable choices
+        const btns = document.querySelectorAll('#quiz-options-grid > button');
+        btns.forEach(btn => btn.disabled = true);
+
+        const currentWord = quizQuestions[quizCurrentIdx].word;
+        const feedback = document.getElementById('quiz-action-feedback');
+        feedback.classList.remove('hidden');
+
+        feedback.className = "mt-4 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-center font-bold text-amber-800 text-lg block";
+        feedback.innerHTML = `⏱️ 時間切れ！ 正解は: <span class="underline">${currentWord}</span>`;
+
+        // highlight correct one
+        btns.forEach(btn => {
+            if (btn.innerText.trim() === currentWord) {
+                btn.className = "p-4 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-2xl font-bold transition flex justify-between items-center";
+                btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+            }
+        });
+
+        setTimeout(() => {
+            quizCurrentIdx++;
+            loadQuizQuestion();
+        }, 1800);
+    }
+
+    function endQuizChallenge() {
+        quizActive = false;
+        document.getElementById('quiz-game-panel').classList.add('hidden');
+        document.getElementById('quiz-end-screen').classList.remove('hidden');
+
+        document.getElementById('quiz-final-score').innerText = quizScore;
+        document.getElementById('quiz-final-accuracy').innerText = `${quizCorrectCount} / 20`;
+
+        // Calculate average response speed
+        const avg = quizCorrectCount > 0 ? (quizTotalResponseTime / quizCorrectCount) : 0;
+        document.getElementById('quiz-final-time-text').innerText = `正解平均速度: ${avg.toFixed(1)}s`;
+
+        // Determine badge criteria
+        let badge = "英単語ビギナー 🎒";
+        if (quizScore >= 85) badge = "超音速レジェンド ⚡👑";
+        else if (quizScore >= 65) badge = "高速スピードマスター 🏃🏎️";
+        else if (quizScore >= 45) badge = "英熟語エキスパート 💡";
+        else if (quizScore >= 25) badge = "コツコツ実践ランナー 📝";
+
+        document.getElementById('quiz-rank-badge').innerText = badge;
+        confetti({ particleCount: 150, spread: 80 });
+    }
+
+    function resetQuizChallenge() {
+        if (quizTimerId) clearInterval(quizTimerId);
+        document.getElementById('quiz-start-screen').classList.remove('hidden');
+        document.getElementById('quiz-game-panel').classList.add('hidden');
+        document.getElementById('quiz-end-screen').classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>
